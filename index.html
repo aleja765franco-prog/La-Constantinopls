@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Constantinopla — Café Bar • Tienda</title>
+  <meta name="description" content="La Constantinopla Café Bar — Menú extenso, pagos por Nequi y PSE, contacto por WhatsApp.">
+  <meta name="author" content="La Constantinopla">
+  <style>
+    /* ------------------------------
+       PALETA & TIPOGRAFÍA
+       ------------------------------ */
+    :root{
+      --cafe-dark: #2e1a16;
+      --cafe: #6b3f30;
+      --dorado: #f2b600;
+      --arena: #fff7ef;
+      --muted: #6b6b6b;
+      --card: #ffffff;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 10px 30px rgba(15,23,30,0.08);
+      --accent:#8e24aa;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg,var(--arena) 0%, #fff 220px);
+      color:var(--cafe-dark);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      font-size:16px;
+    }
+    a{color:inherit}
+
+    /* ------------------------------
+       HEADER
+       ------------------------------ */
+    header{
+      position:fixed;top:0;left:0;right:0;z-index:1400;
+      background:linear-gradient(90deg,var(--cafe-dark),#3b2a22);
+      color:var(--dorado);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.18);
+    }
+    .container{max-width:1200px;margin:0 auto;padding:16px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:64px;height:64px;border-radius:12px;
+      background:linear-gradient(135deg,var(--dorado),#c68900);
+      display:grid;place-items:center;color:#311; font-weight:900;font-size:20px;
+      box-shadow:0 8px 26px rgba(0,0,0,0.25);
+    }
+    .brand h1{margin:0;font-size:18px;letter-spacing:0.6px}
+    .nav{display:flex;gap:14px;align-items:center}
+    .nav a{color:rgba(255,235,179,0.95);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:700;font-size:14px}
+    .nav a:hover{background:rgba(255,255,255,0.04)}
+    .contact-mini{color:rgba(255,255,255,0.9);font-weight:800;font-size:13px}
+
+    /* ------------------------------
+       HERO / BANNER
+       ------------------------------ */
+    .hero{
+      margin-top:110px; /* espacio para header fijo */
+      background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80');
+      background-size:cover;background-position:center;
+      color:white;padding:64px 18px;border-radius:0 0 26px 26px;
+      box-shadow:0 12px 40px rgba(0,0,0,0.28);
+    }
+    .hero .inner{max-width:1100px;margin:0 auto;text-align:center}
+    .hero h2{font-size:46px;margin:0 0 12px;text-shadow: 0 12px 30px rgba(0,0,0,0.6)}
+    .hero p{max-width:900px;margin:0 auto;font-size:18px;color:rgba(255,255,255,0.95);text-shadow:0 6px 18px rgba(0,0,0,0.45)}
+    .hero .actions{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none}
+    .btn-primary{background:var(--dorado);color:var(--cafe-dark);box-shadow:0 6px 20px rgba(183,122,42,0.18)}
+    .btn-primary:hover{filter:brightness(1.03)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.18);color:#fff}
+
+    /* ------------------------------
+       MAIN LAYOUT (CATALOGO + CARRITO)
+       ------------------------------ */
+    main{max-width:1200px;margin:36px auto;padding:0 18px 80px;display:grid;grid-template-columns:1fr 380px;gap:28px}
+    @media(max-width:980px){main{grid-template-columns:1fr;padding-bottom:160px}}
+
+    /* CONTROLES: buscador y select + chips */
+    .controls{display:flex;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+    .search{flex:1;display:flex;gap:8px;align-items:center;background:var(--card);padding:8px;border-radius:12px;box-shadow:var(--shadow)}
+    .search svg{opacity:.7}
+    .search input{border:0;outline:0;padding:10px 8px;font-size:15px;width:100%;background:transparent}
+    .select,.chip{padding:8px 12px;border-radius:999px;border:1px solid #efe7df;background:#fff;font-weight:700;cursor:pointer}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+
+    /* PRODUCT GRID */
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+    .product-card{
+      background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease;
+    }
+    .product-card:hover{transform:translateY(-6px)}
+    .product-card img{width:100%;height:170px;object-fit:cover;border-radius:8px}
+    .product-meta{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .product-title{font-weight:900}
+    .product-desc{color:var(--muted);font-size:13px;min-height:36px}
+    .product-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .price{color:var(--cafe);font-weight:900}
+    .small-btn{background:#fff;border:1px solid #eee;padding:8px 10px;border-radius:8px;cursor:pointer}
+
+    /* PROMOTIONS */
+    .promos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+    .promo-card{background:linear-gradient(180deg,#fff8e6,#fffdf8);padding:12px;border-radius:12px;border:1px solid #ffe9b8;box-shadow:var(--shadow)}
+    .promo-card h4{margin:0;font-size:16px}
+    .promo-card p{margin:8px 0 0;color:var(--muted)}
+
+    /* RIGHT: CART & PAYMENTS */
+    .right-card{position:sticky;top:110px}
+    .panel{background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow);margin-bottom:18px}
+    .cart-list{display:flex;flex-direction:column;gap:12px;max-height:320px;overflow:auto;padding-right:6px}
+    .cart-item{display:flex;gap:10px;align-items:center}
+    .cart-item img{width:70px;height:56px;object-fit:cover;border-radius:8px}
+    .cart-meta{flex:1}
+    .qty-controls{display:flex;gap:8px;align-items:center}
+    .total-row{display:flex;justify-content:space-between;font-weight:900;margin-top:12px;font-size:18px}
+    .checkout-actions{display:flex;gap:10px;margin-top:12px}
+    .pay-btn{flex:1;padding:10px;border-radius:10px;border:0;font-weight:900;cursor:pointer}
+    .pay-nequi{background:linear-gradient(90deg,#b86bff,#8e24aa);color:#fff}
+    .pay-pse{background:linear-gradient(90deg,#ffd54f,#f2b600);color:#3b2a22}
+    .pay-link{display:block;text-align:center;text-decoration:none;padding:10px;border-radius:10px;background:#f3f3f3;color:var(--cafe);font-weight:800}
+
+    /* GALLERY & TESTIMONIALS */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+    .testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .testi .card{padding:12px;background:#fff;border-radius:10px;box-shadow:var(--shadow)}
+
+    /* CONTACT & SCHEDULE */
+    .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .schedule{background:#fff;padding:12px;border-radius:10px;box-shadow:var(--shadow)}
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #eee;margin-top:8px}
+
+    /* FOOTER */
+    footer{background:linear-gradient(90deg,var(--cafe-dark),#3b2722);color:var(--dorado);padding:28px 18px;margin-top:40px}
+    footer a{color:var(--dorado);text-decoration:none}
+    footer .muted{color:rgba(255,235,179,0.8);font-size:13px}
+
+    /* FLOATING WHATSAPP */
+    .whatsapp{position:fixed;right:18px;bottom:18px;background:var(--dorado);color:var(--cafe-dark);padding:12px 14px;border-radius:999px;font-weight:900;box-shadow:0 12px 36px rgba(183,122,42,0.15);z-index:1500;text-decoration:none}
+
+    /* RESPONSIVE */
+    @media(max-width:980px){
+      .product-card img{height:150px}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .contact-wrap{grid-template-columns:1fr}
+    }
+    @media(max-width:520px){
+      header .nav{display:none}
+      .hero h2{font-size:26px}
+      .hero p{font-size:14px}
+      main{grid-template-columns:1fr;padding:18px}
+      .right-card{position:static}
+      .gallery img{height:100px}
+    }
+
+    /* small utility */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="logo">LC</div>
+        <div>
+          <h1>La Constantinopla</h1>
+          <div style="font-size:12px;color:rgba(255,235,179,0.95)">Café Bar • Tienda • Pedidos</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:18px">
+        <div class="contact-mini">WhatsApp: <a href="https://wa.me/3238720106" style="color:inherit;font-weight:900;text-decoration:none" target="_blank" rel="noopener noreferrer">323 872 0106</a></div>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="#products">Tienda</a>
+          <a href="#payments">Pagos</a>
+          <a href="#gallery">Galería</a>
+          <a href="#contact">Contacto</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== HERO / BANNER ========== -->
+  <section class="hero" aria-hidden="false">
+    <div class="inner">
+      <h2>La Constantinopla — Café Bar</h2>
+      <p>Explora nuestra carta larga: cafés, cocteles, cervezas artesanales, platos para compartir y postres caseros. Compra aquí y paga por Nequi o PSE.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#products">Explorar productos</a>
+        <a class="btn btn-ghost" href="#payments">Formas de pago</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN ========== -->
+  <main>
+
+    <!-- LEFT: CATÁLOGO -->
+    <div class="left-col">
+
+      <!-- SEARCH + FILTERS -->
+      <div class="controls">
+        <div class="search" role="search" aria-label="Buscar productos">
+          <!-- lupa -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#777" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#777" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input id="searchBox" placeholder="Buscar: 'café', 'postres', 'hamburguesa'... (Enter para buscar)" />
+        </div>
+
+        <select id="categorySelect" class="select" aria-label="Filtrar por categoría">
+          <option value="all">Todas las categorías</option>
+          <option value="hamburguesas">Hamburguesas</option>
+          <option value="ensaladas">Ensaladas</option>
+          <option value="sandwiches">Sándwiches</option>
+          <option value="cafe">Café</option>
+          <option value="cervezas">Cervezas</option>
+          <option value="cocteles">Cócteles</option>
+          <option value="postres">Postres</option>
+          <option value="desayunos">Desayunos</option>
+          <option value="especiales">Especiales</option>
+        </select>
+      </div>
+
+      <div class="chips" id="chipsRow" style="margin-bottom:12px">
+        <div class="chip" data-cat="all">Todo</div>
+        <div class="chip" data-cat="hamburguesas">Hamburguesas</div>
+        <div class="chip" data-cat="ensaladas">Ensaladas</div>
+        <div class="chip" data-cat="sandwiches">Sándwiches</div>
+        <div class="chip" data-cat="cafe">Café</div>
+        <div class="chip" data-cat="cervezas">Cervezas</div>
+        <div class="chip" data-cat="cocteles">Cócteles</div>
+        <div class="chip" data-cat="postres">Postres</div>
+        <div class="chip" data-cat="desayunos">Desayunos</div>
+        <div class="chip" data-cat="especiales">Especiales</div>
+      </div>
+
+      <!-- PROMOCIONES (4-5) -->
+      <section id="promotions">
+        <h2>Promociones del día</h2>
+        <div class="promos-grid">
+          <div class="promo-card">
+            <h4>☕ 2x1 Café Americano</h4>
+            <p class="muted">Válido todos los días de 8:00 AM a 10:00 AM. Ideal para empezar el día.</p>
+          </div>
+          <div class="promo-card">
+            <h4>🍫 Happy Brownies</h4>
+            <p class="muted">3 brownies por COP 20.000 — dulce y perfecto para compartir.</p>
+          </div>
+          <div class="promo-card">
+            <h4>🍺 Combo Cervezas</h4>
+            <p class="muted">3 cervezas artesanales por COP 25.000 — aplica en horario de Happy Hour.</p>
+          </div>
+          <div class="promo-card">
+            <h4>🥐 Desayuno Express</h4>
+            <p class="muted">Café + Croissant por COP 9.000 (Lun–Vie 8:00–11:00).</p>
+          </div>
+          <div class="promo-card">
+            <h4>🍔 Combo Cena</h4>
+            <p class="muted">Hamburguesa + Papas + Bebida por COP 18.000 (Solo noches).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT GRID -->
+      <section id="products" aria-label="Productos">
+        <h2 id="productsTitle">Catálogo — Productos destacados</h2>
+        <div class="product-grid" id="productGrid">
+          <!-- JS inyecta productos aquí -->
+        </div>
+      </section>
+
+      <!-- ESPECIALES / COMBOS (más largo) -->
+      <section style="margin-top:22px">
+        <h2>Especiales y Combos</h2>
+        <div class="product-grid" id="specialsGrid">
+          <!-- JS inyecta especiales -->
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery" style="margin-top:26px">
+        <h2>Galería</h2>
+        <div class="gallery" aria-hidden="false">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=60" alt="gal1">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=60" alt="gal2">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=60" alt="gal3">
+          <img src="https://images.unsplash.com/photo-1512058564366-c9e3f0d0561f?auto=format&fit=crop&w=900&q=60" alt="gal4">
+          <img src="https://images.unsplash.com/photo-1532634896-26909d0d6f51?auto=format&fit=crop&w=900&q=60" alt="gal5">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=60" alt="gal6">
+        </div>
+      </section>
+
+      <!-- TESTIMONIOS -->
+      <section id="testimonials" style="margin-top:26px">
+        <h2>Testimonios</h2>
+        <div class="testi">
+          <div class="card">
+            <strong>María T.</strong>
+            <p class="muted">"Excelente café y ambiente para trabajar. Pedí por WhatsApp y llegó puntual."</p>
+          </div>
+          <div class="card">
+            <strong>Carlos R.</strong>
+            <p class="muted">"Buena selección de cervezas artesanales. Volveré con amigos."</p>
+          </div>
+          <div class="card">
+            <strong>Laura G.</strong>
+            <p class="muted">"Los postres son caseros y deliciosos. Recomendado."</p>
+          </div>
+          <div class="card">
+            <strong>Andrés F.</strong>
+            <p class="muted">"Hice una reserva para un cumpleaños y todo salió perfecto."</p>
+          </div>
+        </div>
+      </section>
+
+    </div> <!-- end left-col -->
+
+    <!-- RIGHT: CARRITO + PAGOS + INFO -->
+    <aside class="right-col">
+      <div class="right-card">
+
+        <div class="panel">
+          <h3>Tu carrito</h3>
+          <div id="cartList" class="cart-list">
+            <div class="muted">No hay productos en el carrito — agrega algo del catálogo.</div>
+          </div>
+
+          <div id="totalRow" class="total-row" style="display:none">
+            <div>Total</div>
+            <div id="cartTotal">COP 0</div>
+          </div>
+
+          <div class="checkout-actions" style="margin-top:12px">
+            <button id="clearCart" class="small-btn" style="display:none">Vaciar</button>
+            <button id="openPay" class="small-btn" style="display:none">Pagar</button>
+          </div>
+
+          <div id="payPanel" style="display:none;margin-top:12px">
+            <div style="font-weight:900;margin-bottom:6px">Formas de pago</div>
+            <div style="display:flex;gap:8px;flex-direction:column">
+              <!-- Nequi button -->
+              <a id="nequiBtn" class="pay-btn pay-nequi" href="https://recarga.nequi.com.co/bdigitalpsl/#!/" target="_blank" rel="noopener noreferrer" title="Pagar con Nequi">Pagar con Nequi</a>
+
+              <!-- PSE -->
+              <a id="pseBtn" class="pay-btn pay-pse" href="https://www.pse.com.co/persona" target="_blank" rel="noopener noreferrer" title="Pagar con PSE">Pagar con PSE (bancos)</a>
+
+              <!-- Enviar pedido por WhatsApp -->
+              <a id="sendWspBtn" class="pay-link" href="#" target="_blank" rel="noopener noreferrer">Enviar pedido por WhatsApp</a>
+            </div>
+
+            <div style="margin-top:10px;font-size:13px;color:var(--muted)">
+              Después de pagar por Nequi o PSE, envía comprobante por WhatsApp si deseas confirmar tu pedido más rápido.
+            </div>
+          </div>
+
+          <div style="margin-top:14px" class="muted">
+            <div style="font-weight:800">Contacto rápido</div>
+            <div style="margin-top:8px">WhatsApp / Tel: <a href="https://wa.me/3238720106" style="font-weight:900;color:var(--cafe);text-decoration:none" target="_blank" rel="noopener noreferrer">323 872 0106</a></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h4 style="margin:0 0 6px">Horarios</h4>
+          <div class="schedule">
+            <table style="width:100%;border-collapse:collapse">
+              <tr><td style="padding:6px 0;font-weight:800">Lunes - Jueves</td><td style="text-align:right;color:var(--muted)">08:00 — 22:00</td></tr>
+              <tr><td style="padding:6px 0;font-weight:800">Viernes - Sábado</td><td style="text-align:right;color:var(--muted)">08:00 — 00:00</td></tr>
+              <tr><td style="padding:6px 0;font-weight:800">Domingo</td><td style="text-align:right;color:var(--muted)">09:00 — 21:00</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h4 style="margin:0 0 6px">Promociones</h4>
+          <div style="font-weight:800">Happy Hour</div>
+          <div class="muted" style="font-size:13px">Lun–Vie 5pm–7pm: 2x1 en cervezas seleccionadas.</div>
+        </div>
+
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ========== PAYMENTS SECTION ========== -->
+  <section id="payments" style="max-width:1200px;margin:0 auto;padding:10px 18px 60px">
+    <h2>Pagos — Opciones seguras</h2>
+    <p style="color:var(--muted)">Elige la forma de pago más conveniente. Si tienes dudas, escríbenos por WhatsApp: <a href="https://wa.me/3238720106" target="_blank" rel="noopener noreferrer" style="font-weight:900;color:var(--cafe)">323 872 0106</a>.</p>
+
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px">
+      <a class="btn btn-primary" href="https://recarga.nequi.com.co/bdigitalpsl/#!/" target="_blank" rel="noopener noreferrer">Pagar con Nequi</a>
+      <a class="btn btn-primary" href="https://www.pse.com.co/persona" target="_blank" rel="noopener noreferrer">Pagar con PSE</a>
+      <a class="btn" href="https://wa.me/3238720106" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+    </div>
+
+    <div style="margin-top:18px;display:flex;gap:18px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px;background:#fff;padding:14px;border-radius:10px;box-shadow:var(--shadow)">
+        <strong>Nequi</strong>
+        <p style="color:var(--muted);margin-top:6px">Usa la app o la web de Nequi y realiza la recarga al número <strong>+57 323 872 0106</strong>.</p>
+      </div>
+
+      <div style="flex:1;min-width:260px;background:#fff;padding:14px;border-radius:10px;box-shadow:var(--shadow)">
+        <strong>PSE</strong>
+        <p style="color:var(--muted);margin-top:6px">Selecciona tu banco y completa el pago a través de la pasarela PSE.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT & FORM ========== -->
+  <section id="contact" style="max-width:1200px;margin:0 auto;padding:10px 18px 40px">
+    <h2>Contacto</h2>
+    <div class="contact-wrap" style="margin-top:12px">
+      <div class="contact-form">
+        <form id="contactForm">
+          <label for="name">Nombre</label>
+          <input id="name" type="text" placeholder="Tu nombre" required />
+          <label for="email">Correo</label>
+          <input id="email" type="email" placeholder="tu@correo.com" required />
+          <label for="message">Mensaje</label>
+          <textarea id="message" rows="5" placeholder="Escribe tu mensaje" required></textarea>
+          <div style="margin-top:10px">
+            <!-- Enviar por WhatsApp: abrir chat con mensaje preformateado -->
+            <button id="sendContact" type="button" class="btn btn-primary">Enviar por WhatsApp</button>
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <div class="panel" style="margin-bottom:12px">
+          <h4 style="margin:0 0 6px">Teléfono y WhatsApp</h4>
+          <p class="muted">Llámanos o escríbenos al: <a href="https://wa.me/3238720106" id="waLinkMain" target="_blank" rel="noopener noreferrer" style="font-weight:900;color:var(--cafe)">323 872 0106</a></p>
+        </div>
+
+        <div class="panel">
+          <h4 style="margin:0 0 6px">Dirección</h4>
+          <p class="muted">Local: Calle Ficticia #123 — Ciudad (reemplaza con tu dirección real).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-weight:900">La Constantinopla</div>
+        <div class="muted" style="margin-top:6px">Café Bar • Pedidos • Pagos online</div>
+      </div>
+      <div class="muted">© 2025 La Constantinopla — Todos los derechos reservados</div>
+      <div><a href="#products">Productos</a> &nbsp;|&nbsp; <a href="#payments">Pagos</a> &nbsp;|&nbsp; <a href="#contact">Contacto</a></div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a class="whatsapp" href="https://wa.me/3238720106" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">📲 WhatsApp</a>
+
+  <!-- ===============================
+       SCRIPTS: PRODUCTOS, BUSCADOR,
+       CARRITO, PAGOS (Nequi + PSE),
+       CONTACT (abrir WhatsApp con mensaje)
+       =============================== -->
+  <script>
+    /* ------------------------------
+       CONFIG (edita si lo necesitas)
+       ------------------------------ */
+    const WA_LINK = 'https://wa.me/3238720106';
+    const NEQUI_LINK = 'https://recarga.nequi.com.co/bdigitalpsl/#!/';
+    const PSE_LINK = 'https://www.pse.com.co/persona';
+
+    /* ------------------------------
+       LISTA DE PRODUCTOS (extensa)
+       ------------------------------ */
+    const PRODUCTS = [
+      // Hamburguesas
+      { id:'hb1', cat:'hamburguesas', title:'Hamburguesa Clásica', price:22000, img:'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=60', desc:'Carne 100% res, lechuga, tomate y salsa de la casa.' },
+      { id:'hb2', cat:'hamburguesas', title:'Doble Queso', price:26000, img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=60', desc:'Dos carnes y doble porción de queso.' },
+      { id:'hb3', cat:'hamburguesas', title:'Pollo Crispy BBQ', price:24000, img:'https://images.unsplash.com/photo-1606756799241-0e9d1b1f63b7?auto=format&fit=crop&w=900&q=60', desc:'Pollo crocante con salsa BBQ.' },
+      { id:'hb4', cat:'hamburguesas', title:'Veggie Deluxe', price:23000, img:'https://images.unsplash.com/photo-1546069901-eacef0df6022?auto=format&fit=crop&w=900&q=60', desc:'Hamburguesa vegana con aguacate.' },
+      { id:'hb5', cat:'hamburguesas', title:'Blue Cheese Burger', price:28000, img:'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=900&q=60', desc:'Con queso azul y cebolla caramelizada.' },
+
+      // Ensaladas
+      { id:'es1', cat:'ensaladas', title:'Ensalada César', price:18000, img:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=60', desc:'Lechuga, pollo y crutones.' },
+      { id:'es2', cat:'ensaladas', title:'Mediterránea', price:20000, img:'https://images.unsplash.com/photo-1543353071-087092ec3937?auto=format&fit=crop&w=900&q=60', desc:'Tomate, aceitunas y queso feta.' },
+      { id:'es3', cat:'ensaladas', title:'Ensalada del Chef', price:22000, img:'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=60', desc:'Ingredientes de temporada y aderezo especial.' },
+
+      // Sándwiches
+      { id:'sw1', cat:'sandwiches', title:'Sándwich de Pollo', price:15000, img:'https://images.unsplash.com/photo-1617191512142-9b5a3c6f9b62?auto=format&fit=crop&w=900&q=60', desc:'Pan artesanal y pechuga jugosa.' },
+      { id:'sw2', cat:'sandwiches', title:'Jamón y Queso', price:14000, img:'https://images.unsplash.com/photo-1511689660979-7db4e6b8c1e9?auto=format&fit=crop&w=900&q=60', desc:'Clásico con toque de la casa.' },
+      { id:'sw3', cat:'sandwiches', title:'Club Sandwich', price:18000, img:'https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&fit=crop&w=900&q=60', desc:'Capas de pollo, tocino y vegetales.' },
+
+      // Cafés
+      { id:'cf1', cat:'cafe', title:'Espresso', price:5000, img:'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=60', desc:'Corto, intenso y aromático.' },
+      { id:'cf2', cat:'cafe', title:'Cappuccino', price:7500, img:'https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=900&q=60', desc:'Espuma cremosa con cacao.' },
+      { id:'cf3', cat:'cafe', title:'Latte Vainilla', price:8000, img:'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=900&q=60', desc:'Suave y aromático.' },
+      { id:'cf4', cat:'cafe', title:'Café Helado', price:9000, img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=60', desc:'Refrescante y con cuerpo.' },
+
+      // Cervezas
+      { id:'bz1', cat:'cervezas', title:'Cerveza Nacional', price:6500, img:'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=900&q=60', desc:'Servida bien fría.' },
+      { id:'bz2', cat:'cervezas', title:'Cerveza Artesanal', price:12000, img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=60', desc:'Selección rotativa de productores.' },
+      { id:'bz3', cat:'cervezas', title:'Cerveza Roja', price:9000, img:'https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=60', desc:'Notas tostadas y cuerpo medio.' },
+
+      // Cócteles
+      { id:'ct1', cat:'cocteles', title:'Mojito', price:15000, img:'https://images.unsplash.com/photo-1542044805-6ab3bf1a51f9?auto=format&fit=crop&w=900&q=60', desc:'Hierbabuena, lima y ron.' },
+      { id:'ct2', cat:'cocteles', title:'Margarita', price:16000, img:'https://images.unsplash.com/photo-1582104828620-25bcd2c2dc29?auto=format&fit=crop&w=900&q=60', desc:'Tequila, lima y triple sec.' },
+      { id:'ct3', cat:'cocteles', title:'Gin Tonic', price:18000, img:'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=900&q=60', desc:'Gin premium y tónica.' },
+      { id:'ct4', cat:'cocteles', title:'Old Fashioned', price:20000, img:'https://images.unsplash.com/photo-1526318472351-c75fcf0709b7?auto=format&fit=crop&w=900&q=60', desc:'Bourbon, bitters y naranja.' },
+
+      // Postres
+      { id:'pd1', cat:'postres', title:'Cheesecake Frutos Rojos', price:13000, img:'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=60', desc:'Cremoso y con compota.' },
+      { id:'pd2', cat:'postres', title:'Brownie con Helado', price:14000, img:'https://images.unsplash.com/photo-1559622215-5f1f6c54f5b3?auto=format&fit=crop&w=900&q=60', desc:'Brownie tibio y helado artesanal.' },
+      { id:'pd3', cat:'postres', title:'Tiramisú', price:13500, img:'https://images.unsplash.com/photo-1602524206511-3d2e45db26ed?auto=format&fit=crop&w=900&q=60', desc:'Tradicional y suave.' },
+      { id:'pd4', cat:'postres', title:'Tarta de Limón', price:12500, img:'https://images.unsplash.com/photo-1562440499-64a7e2f3b6bd?auto=format&fit=crop&w=900&q=60', desc:'Acidito y refrescante.' },
+
+      // Desayunos
+      { id:'ds1', cat:'desayunos', title:'Desayuno Constantinopla', price:22000, img:'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=900&q=60', desc:'Huevos, tostadas, aguacate y jugo.' },
+      { id:'ds2', cat:'desayunos', title:'Tostadas & Mermelada', price:12000, img:'https://images.unsplash.com/photo-1512058564366-c9e3f0d0561f?auto=format&fit=crop&w=900&q=60', desc:'Pan artesanal y mermeladas.' },
+
+      // Especiales
+      { id:'sp1', cat:'especiales', title:'Picada para 2', price:30000, img:'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=60', desc:'Selección de entradas para compartir.' },
+      { id:'sp2', cat:'especiales', title:'Combo Café + Pastel', price:22000, img:'https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=60', desc:'Café y pastel por la tarde.' },
+
+      // Extras (para alargar la página)
+      { id:'ex1', cat:'postres', title:'Galletas Caseras', price:6000, img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=60', desc:'Receta tradicional.' },
+      { id:'ex2', cat:'cafe', title:'Filtro de la Casa', price:7000, img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=60', desc:'Café filtrado lote seleccionado.' },
+      { id:'ex3', cat:'hamburguesas', title:'Mini Burger (2 unidades)', price:18000, img:'https://images.unsplash.com/photo-1542444459-db0f9aa0a76c?auto=format&fit=crop&w=900&q=60', desc:'Perfecta para compartir.' },
+      { id:'ex4', cat:'cocteles', title:'Spritz', price:17000, img:'https://images.unsplash.com/photo-1508527296210-8f7d5c5f7f7e?auto=format&fit=crop&w=900&q=60', desc:'Refrescante y suave.' }
+    ];
+
+    /* ------------------------------
+       UTILIDADES
+       ------------------------------ */
+    function formatCOP(n){ if(!n && n!==0) return 'COP 0'; return 'COP ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+    function esc(s){ return String(s||'').replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'})[c]); }
+
+    /* ------------------------------
+       ELEMENTOS DOM
+       ------------------------------ */
+    const productGrid = document.getElementById('productGrid');
+    const specialsGrid = document.getElementById('specialsGrid');
+    const searchBox = document.getElementById('searchBox');
+    const categorySelect = document.getElementById('categorySelect');
+    const chipsRow = document.getElementById('chipsRow');
+
+    const cartListEl = document.getElementById('cartList');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const totalRow = document.getElementById('totalRow');
+    const openPay = document.getElementById('openPay');
+    const clearCartBtn = document.getElementById('clearCart');
+    const payPanel = document.getElementById('payPanel');
+    const sendWspBtn = document.getElementById('sendWspBtn');
+
+    let cart = {}; // {id: {...product, qty}}
+
+    /* ------------------------------
+       RENDER PRODUCTOS
+       ------------------------------ */
+    function renderAllProducts(items){
+      productGrid.innerHTML = '';
+      for(const p of items){
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${esc(p.img)}" alt="${esc(p.title)}">
+          <div class="product-meta">
+            <div class="product-title">${esc(p.title)}</div>
+            <div class="product-desc">${esc(p.desc)}</div>
+            <div class="product-row">
+              <div class="price">${formatCOP(p.price)}</div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <button class="small-btn" data-id="${p.id}" data-action="info">Info</button>
+                <button class="small-btn" data-id="${p.id}" data-action="add">Agregar</button>
+              </div>
+            </div>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      }
+      // listeners
+      productGrid.querySelectorAll('button').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const id = btn.dataset.id;
+          const action = btn.dataset.action;
+          if(action === 'add') addToCart(id);
+          if(action === 'info') showInfo(id);
+        });
+      });
+    }
+
+    /* ------------------------------
+       RENDER ESPECIALES
+       ------------------------------ */
+    function renderSpecials(){
+      specialsGrid.innerHTML = '';
+      const specialItems = PRODUCTS.filter(p=>p.cat==='especiales').slice(0,8);
+      for(const s of specialItems){
+        const el = document.createElement('div'); el.className='product-card';
+        el.innerHTML = `<img src="${esc(s.img)}" alt="${esc(s.title)}"><div class="product-meta"><div style="font-weight:900">${esc(s.title)}</div><div style="color:var(--muted);font-size:13px">${esc(s.desc)}</div><div style="margin-top:8px;font-weight:900;color:var(--cafe)">${formatCOP(s.price)}</div><div style="margin-top:8px"><button class="small-btn" data-id="${s.id}" data-action="add">Agregar</button></div></div>`;
+        specialsGrid.appendChild(el);
+      }
+      specialsGrid.querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=> addToCart(b.dataset.id)));
+    }
+
+    /* ------------------------------
+       FILTRADO & BUSCADOR
+       ------------------------------ */
+    function filterAndRender(){
+      const q = (searchBox.value||'').trim().toLowerCase();
+      const cat = categorySelect.value || 'all';
+      const items = PRODUCTS.filter(p=>{
+        const matchQ = q === '' || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+        const matchCat = cat === 'all' || p.cat === cat;
+        return matchQ && matchCat;
+      });
+      renderAllProducts(items);
+      // desplazar al catálogo
+      document.getElementById('products').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    // Enter en buscador -> buscar
+    searchBox.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        filterAndRender();
+      }
+    });
+
+    // Cambiar select de categoría
+    categorySelect.addEventListener('change', ()=>{
+      Array.from(chipsRow.children).forEach(c=>{ c.style.background=''; c.style.color=''; c.style.border='1px solid #efe7df'; });
+      const activeChip = Array.from(chipsRow.children).find(c=>c.dataset.cat === categorySelect.value);
+      if(activeChip){ activeChip.style.background = 'var(--dorado)'; activeChip.style.color = '#2e1a16'; activeChip.style.border = '1px solid var(--dorado)'; }
+      filterAndRender();
+    });
+
+    // chips clicables
+    Array.from(chipsRow.children).forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        const cat = chip.dataset.cat;
+        categorySelect.value = cat;
+        Array.from(chipsRow.children).forEach(c=>{ c.style.background=''; c.style.color=''; c.style.border='1px solid #efe7df'; });
+        chip.style.background = 'var(--dorado)'; chip.style.color = '#2e1a16'; chip.style.border = '1px solid var(--dorado)';
+        filterAndRender();
+      });
+    });
+
+    /* ------------------------------
+       CARRITO FUNCIONES
+       ------------------------------ */
+    function addToCart(id, qty=1){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return;
+      if(cart[id]) cart[id].qty += qty; else cart[id] = {...p, qty};
+      renderCart();
+    }
+    function removeFromCart(id){ delete cart[id]; renderCart(); }
+    function changeQty(id, delta){ if(!cart[id]) return; cart[id].qty += delta; if(cart[id].qty<=0) removeFromCart(id); renderCart(); }
+
+    function renderCart(){
+      cartListEl.innerHTML = '';
+      const items = Object.values(cart);
+      if(items.length === 0){
+        cartListEl.innerHTML = '<div class="muted">No hay productos en el carrito</div>';
+        totalRow.style.display = 'none'; openPay.style.display = 'none'; clearCartBtn.style.display = 'none';
+        return;
+      }
+      let total = 0;
+      for(const it of items){
+        total += it.price * it.qty;
+        const row = document.createElement('div'); row.className = 'cart-item';
+        row.innerHTML = `<img src="${esc(it.img)}" alt="${esc(it.title)}"><div class="cart-meta"><div style="font-weight:900">${esc(it.title)}</div><div style="color:var(--muted);font-size:13px">${formatCOP(it.price)} x ${it.qty}</div><div style="margin-top:8px" class="qty-controls"><button class="small-btn" data-act="dec" data-id="${it.id}">-</button><div style="padding:6px 10px;border-radius:8px;border:1px solid #efe7df">${it.qty}</div><button class="small-btn" data-act="inc" data-id="${it.id}">+</button><button class="small-btn" data-act="rm" data-id="${it.id}">Eliminar</button></div></div>`;
+        cartListEl.appendChild(row);
+      }
+      cartTotalEl.textContent = formatCOP(total);
+      totalRow.style.display = 'flex'; openPay.style.display = 'inline-block'; clearCartBtn.style.display = 'inline-block';
+      // attach buttons
+      cartListEl.querySelectorAll('button').forEach(b=>{
+        b.addEventListener('click', ()=>{
+          const act = b.dataset.act; const id = b.dataset.id;
+          if(act === 'dec') changeQty(id, -1);
+          if(act === 'inc') changeQty(id, +1);
+          if(act === 'rm') removeFromCart(id);
+        });
+      });
+    }
+
+    // clear & open pay
+    clearCartBtn.addEventListener('click', ()=>{ if(confirm('Vaciar carrito?')){ cart = {}; renderCart(); } });
+    openPay.addEventListener('click', ()=>{ payPanel.style.display = 'block'; payPanel.scrollIntoView({behavior:'smooth', block:'center'}); });
+
+    /* ------------------------------
+       PAGOS: enviar pedido por WhatsApp
+       ------------------------------ */
+    const sendButton = document.getElementById('sendWspBtn');
+    sendButton.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const buyer = prompt('Nombre para el pedido (opcional):') || 'Cliente';
+      const items = Object.values(cart);
+      if(items.length === 0){ alert('Tu carrito está vacío'); return; }
+      let total = 0; let lines = [];
+      for(const it of items){ total += it.price * it.qty; lines.push(`${it.title} x${it.qty} — ${formatCOP(it.price * it.qty)}`); }
+      // build message (encoded)
+      const msg = `Pedido desde La Constantinopla%0ANombre: ${encodeURIComponent(buyer)}%0A%0AProductos:%0A${encodeURIComponent(lines.join('%0A'))}%0A%0ATotal: ${encodeURIComponent(formatCOP(total))}%0A%0AForma de pago: (indicar)%0ARecogida/Delivery: (indicar)`;
+      const url = `https://wa.me/3238720106?text=${msg}`;
+      window.open(url, '_blank');
+    });
+
+    /* ------------------------------
+       CONTACT FORM: enviar por WhatsApp
+       ------------------------------ */
+    document.getElementById('sendContact').addEventListener('click', ()=>{
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){ alert('Por favor completa todos los campos'); return; }
+      const text = `Contacto desde La Constantinopla%0ANombre: ${encodeURIComponent(name)}%0ACorreo: ${encodeURIComponent(email)}%0AMensaje: ${encodeURIComponent(message)}`;
+      const url = `https://wa.me/3238720106?text=${text}`;
+      window.open(url, '_blank');
+    });
+
+    /* ------------------------------
+       PRODUCT INFO MODAL
+       ------------------------------ */
+    function showInfo(id){
+      const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+      const overlay = document.createElement('div');
+      overlay.style.position='fixed';overlay.style.left=0;overlay.style.top=0;overlay.style.right=0;overlay.style.bottom=0;overlay.style.background='rgba(0,0,0,0.5)';overlay.style.display='grid';overlay.style.placeItems='center';overlay.style.zIndex=9999;
+      overlay.innerHTML = `<div style="background:#fff;border-radius:12px;padding:16px;max-width:760px;width:92%;box-shadow:var(--shadow)"><div style="display:flex;gap:12px;align-items:flex-start"><img src="${esc(p.img)}" style="width:220px;height:160px;object-fit:cover;border-radius:8px"><div style="flex:1"><h3 style="margin:0">${esc(p.title)}</h3><p style="color:var(--muted);margin-top:8px">${esc(p.desc)}</p><div style="font-weight:900;color:var(--cafe);margin-top:10px">${formatCOP(p.price)}</div><div style="margin-top:12px;display:flex;gap:8px"><button id="modalAdd" style="background:var(--dorado);border:none;padding:10px 12px;border-radius:8px;font-weight:900;cursor:pointer">Agregar</button><button id="modalClose" style="background:#fff;border:1px solid #efe7df;padding:10px 12px;border-radius:8px;cursor:pointer">Cerrar</button></div></div></div></div>`;
+      document.body.appendChild(overlay);
+      overlay.querySelector('#modalClose').addEventListener('click', ()=> overlay.remove());
+      overlay.querySelector('#modalAdd').addEventListener('click', ()=>{ addToCart(id); overlay.remove(); });
+    }
+
+    /* ------------------------------
+       INICIALIZACIÓN
+       ------------------------------ */
+    renderAllProducts(PRODUCTS);
+    renderSpecials();
+    renderCart();
+
+    /* persist cart en sessionStorage */
+    window.addEventListener('beforeunload', ()=>{ try{ sessionStorage.setItem('lc_cart', JSON.stringify(cart)); }catch(e){} });
+    window.addEventListener('load', ()=>{ try{ const s=sessionStorage.getItem('lc_cart'); if(s){ cart = JSON.parse(s); renderCart(); } }catch(e){} });
+
+  </script>
+</body>
+</html>
